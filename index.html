@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Iruvai: fall slowly into the Maldives</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fall slowly into the Maldives. A concept website by Muhammad Aawaiz Ijaz.">
+<meta name="author" content="Muhammad Aawaiz Ijaz">
+<meta name="theme-color" content="#0a858c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://iruvai-island.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Iruvai: fall slowly into the Maldives">
+<meta property="og:description" content="From a seaplane at 600 metres to the reef below. A scroll-driven 3D concept site by Muhammad Aawaiz Ijaz.">
+<meta property="og:url" content="https://iruvai-island.vercel.app/">
+<meta property="og:image" content="https://iruvai-island.vercel.app/img/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Hedvig+Letters+Serif&display=swap">
+<style>
+:root{color-scheme:light;--ink:#05262f;--lagoon:#0a858c;--deep:#064049;--shallow:#c5f0e9;--coral:#ff6552;--reed:#e4cf9f;--saffron:#e09a2f;--maroon:#6b2f1c;--white:#fff;
+--display:"Hedvig Letters Serif",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--gut:max(5.4vw,96px);--ease:cubic-bezier(.5,0,.15,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#3f97b5 linear-gradient(#2f78bd,#b9def0 38%,#2aa6b3 62%,#0d6f8c) fixed;color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,fieldset,dl,dd{margin:0;padding:0;border:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(3rem,7vw,6.6rem);line-height:.96;letter-spacing:-.03em}
+h2{font-size:clamp(2.3rem,4.8vw,4.5rem)}
+h3{font-size:1.75rem}
+p{text-wrap:pretty}a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:10px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:26px;background:var(--coral);color:var(--ink);font-weight:650;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#ff8272}.btn.line{background:#ffffff1f;box-shadow:inset 0 0 0 1.5px #fff;color:#fff}.btn.line:hover{background:#fff;color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:var(--lagoon)}
+[hidden]{display:none!important}
+#sea{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.1s;z-index:-1}#sea.on{opacity:1}
+#poster{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+
+/* top of the first screen */
+.top{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--gut);color:#fff}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 1.9rem/1 var(--display);letter-spacing:-.02em}
+.mark svg{width:34px;height:34px}
+.top nav{display:flex;gap:30px;align-items:center;font-weight:550}
+.top nav a:not(.btn){text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;transition:border-color .25s}.top nav a:not(.btn):hover{border-color:currentColor}
+.top .btn{min-height:46px;padding:0 22px}.top .small-menu{display:none}
+
+/* the altimeter: where you are, and the menu */
+#dial{position:fixed;z-index:31;top:18px;right:calc((var(--gut) - 72px)/2);width:72px;height:72px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-content:center;justify-items:center;gap:2px;box-shadow:0 12px 28px -10px #02161c99;opacity:0;visibility:hidden;transform:translateY(-24px);transition:transform .5s var(--ease),opacity .3s,visibility .3s,background .2s,color .2s}
+.moved #dial,.open #dial{opacity:1;visibility:visible;transform:none}
+#dial:hover{background:var(--shallow)}#dial b{font:400 1.42rem/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}#dial span{font:650 .8125rem/1 var(--body)}
+#dial:focus-visible{border-radius:50%}
+.open #dial{background:var(--ink);color:#fff}
+#line{position:fixed;z-index:15;right:calc(var(--gut)/2);top:112px;bottom:34px;width:0;border-left:1.5px solid #ffffff8c;opacity:0;transition:opacity .4s;pointer-events:none}
+.moved #line{opacity:1}.moved #line.off{opacity:0}
+#line a{position:absolute;left:-22px;width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;pointer-events:auto;text-decoration:none;color:#fff}
+#line.off a{pointer-events:none}
+#line a:before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:#ffffff40;transition:transform .25s,background .25s}
+#line a:hover:before,#line a[aria-current]:before{background:#fff;transform:scale(1.25)}
+#line a span{position:absolute;right:38px;white-space:nowrap;padding:5px 12px;border-radius:14px;background:#fff;color:var(--ink);font-size:.9rem;font-weight:600;opacity:0;transform:translateX(8px);transition:.2s;pointer-events:none}
+#line a:hover span,#line a:focus-visible span{opacity:1;transform:none}
+#mark{position:absolute;left:-9px;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px #ffffff66}
+/* the menu comes up like water */
+#sheet{position:fixed;inset:0;z-index:30;color:#fff;visibility:hidden;transform:translateY(112%);transition:transform .85s var(--ease),visibility 0s .85s;background:var(--lagoon);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#sheet>svg{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;height:9vh;fill:var(--lagoon)}
+.open #sheet{transform:none;visibility:visible;transition:transform .85s var(--ease),visibility 0s}.open #sheet>svg{animation:drift 5s linear infinite}@keyframes drift{to{transform:translateX(-50%)}}
+.open{overflow:hidden}
+#sheet ol{list-style:none;align-self:center;padding:24px var(--gut)}
+#sheet li a{display:grid;grid-template-columns:6.4rem auto;align-items:baseline;gap:18px;text-decoration:none;padding:clamp(2px,.55vh,7px) 0;font:400 clamp(1.5rem,min(3.6vw,6.1vh),3.3rem)/1.1 var(--display);letter-spacing:-.02em;width:fit-content;transition:opacity .2s,transform .35s var(--ease)}
+#sheet li a i{font:550 1rem/1 var(--body);letter-spacing:0;text-align:right;color:var(--shallow)}
+#sheet ol:hover a:not(:hover){opacity:.55}#sheet li a:hover{transform:translateX(10px)}
+#sheet figure{position:relative;overflow:hidden}#sheet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}#sheet img.on{opacity:1}
+
+/* story */
+.stop{display:flex;color:#fff}
+.stop>div{width:min(32rem,100%)}
+.stop p{margin-top:20px;font-size:1.14rem;max-width:29rem}
+.stop h1,.stop h2{text-shadow:0 2px 34px #02202b80}.stop p{text-shadow:0 0 16px #02202bd9,0 1px 3px #02202b99}
+#air>div:first-child{width:min(43rem,56vw)}
+#air .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+#villa>div:first-child p{max-width:25.5rem}
+/* second beat in each stop: what you pass on the way to the next one */
+.stop{flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:64svh var(--gut) 46svh;gap:52svh;min-height:0}
+.stop.r{align-items:flex-end}
+#air{padding:0 var(--gut) 40svh;gap:44svh}#air>div:first-child{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:clamp(34px,8vh,88px)}
+#book{padding-block:58svh 30svh}
+.stop>.beat{width:min(29rem,100%)}
+.beat h3{font-size:clamp(1.8rem,2.6vw,2.4rem);text-shadow:0 2px 24px #02202b99;margin-bottom:18px}
+.beat dl>div{border-top:1.5px solid #ffffff80;padding:13px 0 15px;text-shadow:0 0 14px #02202bd9,0 1px 3px #02202b99}
+.beat dt{font-weight:680;font-size:1.06rem}.beat dd{max-width:26rem;margin-top:2px}
+.beat.nums dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px}.beat.nums dt{font:400 clamp(2.6rem,4.4vw,4rem)/1 var(--display);letter-spacing:-.03em}.beat.nums dd{margin-top:8px}
+/* added pages */
+.solid ul{list-style:none}
+#story{padding-top:clamp(56px,6vw,100px);padding-bottom:clamp(50px,6vw,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 6vw}
+#story h2{max-width:10ch}#story p{font-size:1.14rem;max-width:37rem}#story p+p{margin-top:1.1em}
+#price{padding-top:clamp(70px,8vw,130px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:34px 6vw}#price h2+p{margin-top:18px;max-width:23rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 4vw}.two h3{margin-bottom:14px}
+.two li,.two dl>div{border-top:1.5px solid currentColor;padding:12px 0}.two dl>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.two dd{font:400 1.25rem/1.2 var(--display)}
+#day{margin-top:clamp(70px,8vw,130px);background:var(--shallow);padding-block:clamp(60px,7vw,110px)}
+#day ol{list-style:none;padding:0;margin-top:clamp(30px,4vw,54px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.4vw,54px) 4vw}
+#day time{display:block;font:400 clamp(2.4rem,4vw,3.8rem)/1 var(--display);letter-spacing:-.03em;color:#0a6f76;font-variant-numeric:tabular-nums;margin-bottom:12px}#day h3{font-size:1.5rem;margin-bottom:8px}#day p{max-width:24rem}
+#do{padding-top:clamp(70px,8vw,130px)}#do header{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 6vw;align-items:end;margin-bottom:clamp(28px,4vw,54px)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:5vw;align-items:start}
+.acts figure{position:sticky;top:24px;height:min(calc(100svh - 48px),46rem);border-radius:26px;overflow:hidden;background:var(--deep)}.acts figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.acts figure img.on{opacity:1}
+.acts li{border-top:1.5px solid var(--ink)}.acts li>div{padding:20px 0 22px;display:grid;grid-template-columns:minmax(0,1fr) 7.5rem;gap:4px 24px;transition:padding .35s var(--ease)}.acts li.on>div{padding-left:18px}.acts li{position:relative}.acts li:before{content:"";position:absolute;left:0;top:22px;bottom:24px;width:5px;border-radius:3px;background:var(--coral);transform:scaleY(0);transition:transform .35s var(--ease)}.acts li.on:before{transform:none}
+.acts h3{font-size:clamp(1.5rem,2vw,1.9rem)}.acts b{font:400 1.3rem/1.5 var(--display);text-align:right}.acts p{max-width:34rem}.acts small{font-size:.95rem;text-align:right}.acts li img{display:none}
+#md{display:flex;flex-wrap:wrap;gap:14px clamp(22px,3vw,46px);margin-top:22px}#md dt{font-size:.95rem}#md dd{font:400 clamp(1.7rem,2.4vw,2.3rem)/1.1 var(--display)}
+.src{margin-top:26px;font-size:.95rem}
+.aside{margin-top:22px;max-width:34rem}
+#care{background:var(--reed);padding-block:clamp(60px,8vw,120px)}#care .lead{font-size:1.2rem;max-width:40rem;margin:20px 0 clamp(30px,4vw,54px)}
+#ask{padding-block:clamp(70px,8vw,130px)}.qs{columns:2;column-gap:5vw;margin-top:clamp(24px,3vw,44px)}.qs details{break-inside:avoid;border-top:1.5px solid var(--ink);padding:0}
+.qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:center;min-height:62px;font:400 1.32rem/1.25 var(--display)}.qs summary::-webkit-details-marker{display:none}.qs summary:after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;transition:transform .25s}.qs details[open] summary:after{transform:rotate(45deg)}.qs p{padding:0 30px 22px 0;max-width:36rem}
+.fly{margin-top:clamp(44px,5vw,80px)}.fly h3{font-size:clamp(1.9rem,2.8vw,2.6rem);margin-bottom:20px}.fly dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw}.fly dl>div{border-top:1.5px solid #ffffff80;padding:16px 0 26px}.fly dt{font-weight:680;font-size:1.06rem;margin-bottom:4px}.fly dd{max-width:24rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:26px clamp(30px,4vw,70px)}.foot nav h3{font-size:1.3rem;margin-bottom:6px}.foot nav ul{display:block}
+/* the hour control */
+.hours{margin-top:30px;position:relative;width:min(26rem,100%)}
+.hours svg{display:block;width:100%;height:auto;overflow:visible}
+.hours .set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.hours button{min-height:58px;border:0;border-radius:14px;background:#ffffff24;color:#fff;cursor:pointer;font-weight:600;line-height:1.25;box-shadow:inset 0 0 0 1.5px #ffffff80;transition:background .25s,color .25s}
+.hours button small{display:block;font-size:.88rem;font-weight:500;font-variant-numeric:tabular-nums}
+.hours button:hover{background:#ffffff45}.hours button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#sunball{transition:transform 1.4s var(--ease)}
+
+/* solid pages */
+.solid{position:relative;z-index:2;background:#fff}
+.swell{position:absolute;left:0;bottom:calc(100% - 1px);display:block;width:100%;height:clamp(60px,10vw,150px)}
+.pad{padding-inline:var(--gut)}
+#villas{padding-top:clamp(40px,5vw,80px)}
+#villas header{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 6vw;align-items:end;margin-bottom:clamp(28px,4vw,54px)}
+#villas header p{max-width:30rem}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 10px;scroll-padding-inline:var(--gut);scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.card{flex:none;width:min(78vw,1080px);scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:var(--shallow);border-radius:26px;overflow:hidden}
+.card img{width:100%;height:100%;min-height:440px;object-fit:cover;display:block}
+.card>div{padding:clamp(22px,2.4vw,36px);display:flex;flex-direction:column;gap:16px}
+.card h3{font-size:clamp(1.9rem,2.6vw,2.6rem)}
+.card li{position:relative;padding:3px 0 3px 20px}.card li:before{content:"";position:absolute;left:0;top:.72em;width:9px;height:9px;border-radius:50%;background:var(--lagoon)}
+.card .plan{flex:1;display:grid;place-items:center;min-height:170px}.card .plan svg{width:100%;max-height:190px}
+.card dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px}.card dt{font-size:.88rem}.card dd{font:400 1.45rem/1.15 var(--display)}
+.card .btn{width:100%}
+.turn{display:flex;gap:10px;margin-top:22px}.turn button{width:54px;height:54px;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s}.turn button:hover{background:var(--lagoon)}.turn button:disabled{background:#d5e2e2;color:#fff;cursor:default}.turn svg{width:22px;height:22px}
+
+#year{margin-top:clamp(70px,9vw,140px);background:var(--lagoon);color:#fff;position:relative}
+.weave{display:block;width:100%;height:clamp(40px,5vw,72px)}
+#year .in{padding-block:clamp(56px,7vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 6vw;align-items:start}
+#year .in>div>p{margin-top:20px;max-width:26rem}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.months button{min-height:64px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;font:400 1.25rem var(--display);cursor:pointer;transition:background .2s,color .2s}
+.months button:hover{background:#ffffff40}.months button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.bands{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 4px;margin-top:12px}
+.bands span{min-height:40px;border-radius:12px;display:flex;align-items:center;padding:0 14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden}
+.now{margin-top:26px;min-height:8.6rem}.now h3{font-size:2.1rem;margin-bottom:10px}.now p{max-width:36rem;font-size:1.08rem}
+
+#table{padding-block:clamp(70px,9vw,140px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 6vw;align-items:center}
+#table img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:26px;display:block}
+#table h2+p{margin:20px 0 30px;max-width:30rem}
+.meal{border-top:1.5px solid var(--ink);padding:20px 0;display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:18px}
+.meal time{font:400 1.5rem/1.2 var(--display)}.meal h3{font-size:1.5rem;margin-bottom:6px}
+#here{background:var(--deep);color:#fff;padding-block:clamp(60px,7vw,110px) clamp(80px,10vw,150px)}
+#here ol{list-style:none;padding:0;margin:clamp(30px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 4vw;position:relative}
+#here li h3{margin:0 0 10px}#here li p{max-width:23rem}#here li b{display:block;font:400 clamp(2.4rem,4vw,3.8rem)/1 var(--display);color:var(--coral);margin-bottom:16px}
+.dip{display:block;width:100%;height:clamp(60px,10vw,150px);margin-top:-2px;position:relative;z-index:2}
+
+#book>div{width:min(30rem,100%)}
+form.f{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f label{font-weight:600;font-size:.97rem;display:grid;gap:6px;align-content:start}.f .w{grid-column:1/-1}
+.f input,.f select{width:100%;height:52px;padding:0 16px;border:0;border-radius:14px;background:#fff;color:var(--ink);font-size:16px}
+.f select{appearance:none;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2305262f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center/16px}
+.step{display:grid;grid-template-columns:52px 1fr 52px;gap:4px}.step input{text-align:center;padding:0;appearance:textfield;-moz-appearance:textfield}.step input::-webkit-inner-spin-button{display:none}
+.step button{border:0;border-radius:14px;background:#fff;color:var(--ink);font-size:1.4rem;cursor:pointer}
+.sum{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:6px}.sum output{font:400 2.4rem/1 var(--display)}.sum output small{font:500 .95rem var(--body);display:block;margin-top:6px}
+.err{grid-column:1/-1;background:#fff;color:#a01c0e;padding:12px 16px;border-radius:14px;font-weight:600}
+.small{font-size:.94rem!important;margin:0!important}
+#done{margin-top:26px;background:#fff;color:var(--ink);padding:30px;border-radius:26px}#done:focus{outline:none}#done h3{font-size:2.1rem;margin-bottom:12px}#done p{margin:0;font-size:1.05rem;text-shadow:none}#done .btn{margin-top:20px}
+footer{background:#02141a;color:#fff;position:relative;z-index:2;padding:0 var(--gut) 44px;overflow:hidden}
+footer .big{font:400 clamp(6rem,27vw,27rem)/.86 var(--display);letter-spacing:-.055em;padding-top:.16em;margin-left:-.05em;color:#1fb4ff;text-shadow:0 0 60px #1f9dff66}
+.foot{display:flex;flex-wrap:wrap;gap:16px 60px;justify-content:space-between;padding-top:30px}.foot p{max-width:35rem}.foot ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 24px}.foot li a{display:inline-block;padding:8px 0}
+
+@media(min-width:821px) and (max-width:1120px){h1{font-size:6vw}.stop h2{font-size:4.3vw}.stop>div{width:36vw}.stop.r>div{width:44vw!important}.stop p{font-size:1.02rem}.hours button{font-size:.95rem}.months button{font-size:1rem}.months{gap:3px}#air p{max-width:34vw;font-size:1.02rem}.top nav{gap:18px;font-size:.96rem}.card{width:82vw}}
+@media(min-width:821px) and (max-height:720px){.stop h2{font-size:clamp(2.2rem,4vw,3.3rem)}.stop p{margin-top:14px;font-size:1.05rem}.hours{margin-top:18px}form.f{gap:10px 14px;margin-top:16px}.f input,.f select{height:46px}.sum output{font-size:2rem}}
+@media(max-width:820px){
+ :root{--gut:20px}body{font-size:16.5px}
+ .top{padding-block:12px}.top nav{display:none}.top .small-menu{display:inline-flex}
+ #dial{top:14px;right:14px;width:66px;height:66px}#dial b{font-size:1.25rem}#line{display:none}
+ #sheet{grid-template-columns:minmax(0,1fr)}#sheet figure{display:none}#sheet li a{grid-template-columns:4.6rem auto;gap:14px;font-size:clamp(1.5rem,min(8.4vw,5.6vh),2.5rem)}#sheet ol{padding-inline:12px}
+ .stop,.stop.r{align-items:flex-start;padding-block:78svh 34svh;gap:58svh}.stop p{font-size:1.05rem;margin-top:14px}
+ #air{padding-block:0 30svh;gap:50svh}#air>div:first-child{width:100%;padding-bottom:38px}#air .btn{flex:1 1 auto}#air .go{align-self:stretch}
+ .stop>.beat{width:100%}.beat dd{max-width:none}.acts figure{display:none}.acts li img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:18px 0 0}.acts li.on>div{padding-left:0}.acts li:before{display:none}.acts li>div{padding-top:14px;grid-template-columns:minmax(0,1fr) 6.4rem}
+ #story,#price,#do header,.acts,.two,#day ol,.fly dl{grid-template-columns:minmax(0,1fr)}.qs{columns:1}.fly dl>div{padding-bottom:18px}
+ #villas header,#year .in,#table,#here ol{grid-template-columns:minmax(0,1fr)}
+ .card{width:86vw;grid-template-columns:minmax(0,1fr)}.card img{min-height:0;height:auto;aspect-ratio:4/3}.card .plan{min-height:0}
+ .months{grid-template-columns:repeat(6,minmax(0,1fr))}.months button{min-height:52px}.bands span{font-size:.9rem;padding:0 10px}
+ .meal{grid-template-columns:minmax(0,1fr);gap:4px}#table img{aspect-ratio:1}
+ #book{padding-block:40svh 60px}#book>div{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#villas">Skip to the villas</a>
+<img id="poster" src="img/air.jpg" width="1600" height="900" alt="" fetchpriority="high">
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="mark" href="#air" aria-label="Iruvai, back to the top"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M27 8.500A14 14 0 1 0 31 17" stroke-width="2.4"/><path d="M22.5 12A8 8 0 1 0 25 17.5" stroke-width="2.4"/><circle cx="17" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg>Iruvai</a>
+  <nav aria-label="Main"><a href="#villa">The villa</a><a href="#reef">The reef</a><a href="#villas">Rooms</a><a href="#year">Seasons</a><a class="btn" href="#book">Plan a stay</a></nav>
+  <button class="btn small-menu" type="button" data-menu>Menu</button>
+</header>
+
+<button id="dial" type="button" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Menu"><b id="alt">600 m</b><span id="word">Menu</span></button>
+<nav id="line" aria-label="Depth"></nav>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <svg viewBox="0 0 2880 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C240 8 480 8 720 46S1200 90 1440 52C1680 8 1920 8 2160 46S2640 90 2880 52V90H0Z"/></svg>
+  <ol id="menu"></ol><figure id="pics" aria-hidden="true"></figure>
+</div>
+
+<main>
+<section class="stop" id="air" data-k="0"><div>
+  <h1>Fall slowly into the Maldives</h1>
+  <p>Iruvai is a private island with fifteen villas on the water. It’s named after the dry north-east wind that clears the sky and settles the lagoon. Scroll to come down.</p>
+  <div class="go"><a class="btn" href="#villas">See the villas</a><a class="btn line" href="#book">Plan a stay</a></div>
+</div><div class="beat"><h3>What you’re looking at</h3><dl><div><dt>The rings</dt><dd>Each pale ring is a coral reef that grew around an old volcano and stayed when the volcano sank. The word atoll comes from Dhivehi, the language here.</dd></div><div><dt>The colours</dt><dd>Turquoise means sand a metre or two down. Navy means the floor has gone.</dd></div><div><dt>The country</dt><dd>About 1,190 coral islands in 26 atolls, and people live on fewer than 200 of them. Ours is the one with the curved jetty.</dd></div></dl></div></section>
+
+<section class="stop" id="island" data-k="1"><div>
+  <h2>One island, one jetty, no roads</h2>
+  <p>The seaplane lands on the lagoon and you step off barefoot. Walking the whole way round takes about seven minutes, or an afternoon if you swim.</p>
+</div><div class="beat nums"><h3>Iruvai in numbers</h3><dl><div><dt>190 m</dt><dd>from one end of the beach to the other</dd></div><div><dt>15</dt><dd>villas, all of them over the water</dd></div><div><dt>300</dt><dd>coconut palms, give or take a storm</dd></div><div><dt>0</dt><dd>cars, roads, televisions or dress codes</dd></div></dl></div></section>
+
+<section class="stop" id="villa" data-k="2"><div>
+  <h2>Your villa, at the hour you like</h2>
+  <p id="hourtext"></p>
+  <div class="hours"><svg viewBox="0 0 416 92" aria-hidden="true"><path d="M8 84C90 -6 326 -6 408 84" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="3 6"/><g id="sunball"><circle r="13" fill="#ffd37a"/><circle r="20" fill="#ffd37a" fill-opacity=".28"/></g></svg>
+    <div class="set" role="group" aria-label="Hour of the day"><button type="button" data-tod="morning">Morning<small>07:10</small></button><button type="button" data-tod="sunset">Sunset<small>18:05</small></button><button type="button" data-tod="night">Night<small>21:30</small></button></div></div>
+</div><div class="beat"><h3>In every villa</h3><dl><div><dt>The bed</dt><dd>Faces east over open sea. Keep going in that direction and the next land is Sumatra.</dd></div><div><dt>The net</dt><dd>Strung over the lagoon at the end of the deck. It holds two adults and a book.</dd></div><div><dt>The ladder</dt><dd>Four steps down to the water. Masks and fins in your size hang beside it.</dd></div><div><dt>The wall</dt><dd>A thundu kunaa, the reed mat women in Gadhdhoo weave by hand. One this fine can take months.</dd></div></dl></div></section>
+
+<section class="stop" id="glass" data-k="3"><div>
+  <h2>The floor is a window</h2>
+  <p>There’s a sheet of glass at the foot of the bed. Leave the lamp on underneath and see who comes to look at you.</p>
+</div><div class="beat"><h3>Who comes by</h3><dl><div><dt>Young blacktip sharks</dt><dd>Two of them, most evenings. They’re under a metre long and only interested in small fish.</dd></div><div><dt>Sergeant majors</dt><dd>The striped ones. Busy all day, then asleep in the coral by nine.</dd></div><div><dt>An octopus</dt><dd>Now and then. It lives under the third post and moves the shells about.</dd></div></dl></div></section>
+
+<section class="stop" id="reef" data-k="4"><div>
+  <h2>The reef starts at your ladder</h2>
+  <p>A few strokes from the deck, the sand falls away into coral. A hawksbill turtle feeds along this edge most mornings and doesn’t mind company.</p>
+</div><div class="beat"><h3>On this reef</h3><dl><div><dt>Hawksbill turtle</dt><dd>Eats sponges, which gives young coral room to grow.</dd></div><div><dt>Powder-blue surgeonfish</dt><dd>Grazes algae off the rock all day in a loose blue crowd.</dd></div><div><dt>Bluestripe snapper</dt><dd>Hangs in one bright school by day and hunts alone at night.</dd></div><div><dt>Anthias</dt><dd>The orange cloud at the drop-off. The males are the purple ones.</dd></div><div><dt>Staghorn coral</dt><dd>One of the quickest corals, and still only ten centimetres or so a year.</dd></div></dl></div></section>
+
+<section class="stop" id="deep" data-k="5"><div>
+  <h2>Fifteen metres down, look up</h2>
+  <p>Mantas circle this corner when the plankton blooms, mostly between June and November, to feed and to let small wrasse clean their skin. They keep no timetable, so the dive boat doesn’t either.</p>
+</div><div class="beat"><h3>How to meet a manta</h3><dl><div><dt>Stay low</dt><dd>Settle near the sand about three metres back and let it pass above you. It chooses how close.</dd></div><div><dt>Photograph the belly</dt><dd>Every manta’s spots are different, like a fingerprint. We’ll help you find out who you met.</dd></div><div><dt>Breathe slowly</dt><dd>Bubbles in the face send them away. Calm divers get the long visits.</dd></div></dl></div></section>
+
+<div class="solid" id="solid">
+  <svg class="swell" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 92C180 30 400 20 640 70S1160 140 1440 60V150H0Z"/></svg>
+  <section id="story" class="pad">
+    <h2>A small island, on purpose</h2>
+    <div><p>Iruvai covers about as much ground as two football pitches. There was room for forty villas. We built fifteen, put them on the water and left the middle to the palms and the fruit bats.</p><p>When every bed is taken there are thirty-six guests here and a crew of forty-four, most of them from the two islands you can see at night by their lights. Somebody will know your name by the first evening and how you take your coffee by the second morning.</p><p>There’s no lobby, no wristband and no programme under the door. There’s a blackboard by the jetty with tomorrow’s boats on it. If you want to be on one, write your name down.</p></div>
+  </section>
+
+  <section id="villas">
+    <header class="pad"><h2>Fifteen villas, three kinds</h2><p>Every villa has its own deck, ladder and stretch of lagoon. Prices are samples for this concept, for two people with breakfast, before taxes and transfers.</p></header>
+    <div class="rail" id="rail" tabindex="0" aria-label="Villas"></div>
+    <div class="turn pad"><button type="button" id="prev" aria-label="Previous villa"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5 7 11l6.5 6.5"/></svg></button><button type="button" id="next" aria-label="Next villa"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4.5 15 11l-6.5 6.5"/></svg></button></div>
+  </section>
+
+  <section id="price" class="pad">
+    <div><h2>What the price covers</h2><p>Nobody should need a calculator on holiday. These are the sample rates we’d quote, and where they stop.</p></div>
+    <div class="two">
+      <div><h3>Already included</h3><ul><li>Breakfast, on your deck or under the trees</li><li>Masks, fins, kayaks and paddleboards for your whole stay</li><li>The guided reef swim, every morning and afternoon</li><li>One sunset sail on the dhoni</li><li>Drinking water made on the island, in glass bottles</li><li>Wi-Fi that reaches the villas and stops at the beach</li></ul></div>
+      <div><h3>Paid separately</h3><dl><div><dt>Seaplane, return, per adult</dt><dd>$480</dd></div><div><dt>Lunch and dinner, per person a day</dt><dd>$140</dd></div><div><dt>Two-tank dive with a guide</dt><dd>$160</dd></div><div><dt>Service charge</dt><dd>10%</dd></div><div><dt>Tourism tax (TGST)</dt><dd>17%</dd></div><div><dt>Green tax, per person a night</dt><dd>$12</dd></div></dl></div>
+    </div>
+  </section>
+
+  <section id="day">
+    <div class="pad"><h2>One ordinary day</h2>
+    <ol><li><time>06:10</time><h3>The fishermen leave</h3><p>You’ll hear the dhoni’s engine, then nothing. If you’re up, the crew always has a spare seat and a flask of sweet black tea.</p></li>
+    <li><time>08:30</time><h3>High water on the reef</h3><p>The easiest time to swim out. Our marine guide goes in at the end of the jetty with whoever turns up.</p></li>
+    <li><time>11:00</time><h3>Shade</h3><p>The sun is almost straight overhead this close to the equator. Everyone sensible is in a hammock, including the staff.</p></li>
+    <li><time>16:00</time><h3>Hedhikaa</h3><p>Short eats and black tea under the breadfruit tree. It’s how afternoons end on every island in the country.</p></li>
+    <li><time>18:05</time><h3>The sun goes</h3><p>It drops fast here, in about two minutes from touching the sea to gone. The sandbar on the west side is the place.</p></li>
+    <li><time>21:30</time><h3>Lamps down</h3><p>We dim the jetty so the sky and the plankton can do the work. Walk back slowly and look over the edge.</p></li></ol></div>
+  </section>
+
+  <section id="do" class="pad">
+    <header><h2>Things worth getting wet for</h2><p>And two that keep you dry. Sample prices, per person unless we say so.</p></header>
+    <div class="acts"><figure id="actpics" aria-hidden="true"></figure><ul id="acts"></ul></div>
+  </section>
+
+  <section id="year">
+    <svg class="weave" id="w1" aria-hidden="true"></svg>
+    <div class="in pad"><div><h2>Two winds run the year</h2><p>Choose the month you’re thinking of. We’ll tell you what the sea is really like then, including the wet weeks.</p></div>
+      <div><div class="months" id="months" role="group" aria-label="Month"></div><div class="bands" id="bands" aria-hidden="true"></div><div class="now" aria-live="polite"><h3 id="mn"></h3><p id="mt"></p><dl id="md"></dl></div><p class="src">Long-term averages for Malé, from <a href="https://www.weather2travel.com/maldives/male/climate">weather2travel.com</a>. Weather keeps its own diary.</p></div></div>
+    <svg class="weave" id="w2" aria-hidden="true"></svg>
+  </section>
+
+  <section id="table" class="pad">
+    <img src="img/dinner.jpg" width="1100" height="1375" loading="lazy" alt="A table for two on the sand at night, lanterns leading to it and blue light in the waves">
+    <div><h2>Eat what the boat brings</h2><p>The dhoni goes out before you wake. Lunch depends on what it finds, so the menu is written at eleven, by hand, once.</p>
+      <div class="meal"><time>07:30</time><div><h3>Mas huni</h3><p>Smoked tuna, fresh coconut, onion and lime, with warm roshi to scoop it up. Eggs and fruit too, if you’re not ready for fish.</p></div></div>
+      <div class="meal"><time>13:00</time><div><h3>Garudhiya</h3><p>Clear tuna broth over rice with chilli and lime, or the day’s fish straight off the coals.</p></div></div>
+      <div class="meal"><time>16:00</time><div><h3>Hedhikaa</h3><p>Gulha, bajiya and masroshi: small fried parcels of tuna, coconut and chilli. Three is a snack. Seven is a mistake we’ve all made.</p></div></div>
+      <div class="meal"><time>19:30</time><div><h3>Kandu kukulhu</h3><p>Tuna rolled round a spice paste, tied with pandan and simmered in coconut milk. Saagu bondibai afterwards, sago pudding with cardamom and rose.</p></div></div>
+      <div class="meal"><time>Your call</time><div><h3>Feet in the sand</h3><p>One table, set wherever you ask for it. Bring a torch for the walk back, or don’t.</p></div></div>
+      <p class="aside">The herbs, chillies, aubergines and pumpkins come from the garden behind the kitchen. Tell us about allergies when you book and the chef will come and talk to you on day one. Vegetarians eat well here: ask for the breadfruit curry.</p></div>
+  </section>
+
+  <section id="care"><div class="pad">
+    <h2>We’re guests of the reef</h2>
+    <p class="lead">The island only exists because the coral does. It breaks the waves, makes the sand and feeds everything you came to see. So there are a few house rules, for us first.</p>
+    <div class="two"><div><h3>What we do</h3><ul><li>Moor every boat to a fixed buoy. No anchors are dropped inside the lagoon.</li><li>Fish by pole and line, one tuna at a time, outside the reef.</li><li>Regrow broken staghorn on rope frames off the north jetty. You can tie on a piece yourself.</li><li>Run the island by day on the solar roof you walk under from the seaplane.</li><li>Keep lights low on the beach side, because turtles nest there.</li></ul></div>
+    <div><h3>What we ask of you</h3><ul><li>Stand on sand, never on coral. If you need a rest, float.</li><li>Wear a rash vest and use less sunscreen. We keep a mineral one by the ladder.</li><li>Leave shells and coral where they are. Taking them out of the country is against the law, and half of them are somebody’s house.</li><li>Don’t feed the fish, however hard they stare.</li></ul></div></div>
+  </div></section>
+
+  <section id="ask" class="pad">
+    <h2>Questions people ask</h2>
+    <div class="qs">
+      <details open><summary>I can’t swim. Is there any point?</summary><p>Yes. The lagoon in front of the beach is waist deep for a long way out, and the reef walks have life vests. Several guests a year learn here, in water as warm as a bath.</p></details>
+      <details><summary>Can we bring children?</summary><p>From six up in the villas over the water, because the decks have open edges. Two-bedroom villas have a net rail and a lockable gate. Children under twelve stay free in their parents’ room.</p></details>
+      <details><summary>Is alcohol allowed?</summary><p>On resort islands like this one, yes, and the bar is good. You can’t bring any into the country yourself, so leave the airport bottle behind.</p></details>
+      <details><summary>Are the sharks dangerous?</summary><p>The ones under your floor are young blacktips and shyer than you are. They leave when you get in. We’ve asked them to stay longer.</p></details>
+      <details><summary>What should I pack?</summary><p>Less. Two swimsuits, a long-sleeved shirt, something to read and one thing with sleeves for a breezy boat. You won’t need shoes after the jetty.</p></details>
+      <details><summary>Will my phone work?</summary><p>There’s signal on the jetty and Wi-Fi in the villas. The beach has neither, and that took some effort.</p></details>
+      <details><summary>What if somebody gets ill?</summary><p>A nurse lives on the island and a doctor is twenty minutes away by speedboat. Divers need to have been out of the water for a day before they fly.</p></details>
+      <details><summary>Can we change our dates?</summary><p>Free of charge up to thirty days before you arrive. After that we’ll move you once if we have the space, and we usually do.</p></details>
+    </div>
+  </section>
+
+  <section id="here" class="pad">
+    <h2>Getting here</h2>
+    <ol><li><b>Day 1</b><h3>Land in Malé</h3><p>We meet you at arrivals at Velana International, take your bags and hand you something cold.</p></li><li><b>40 min</b><h3>Fly on by seaplane</h3><p>Seaplanes only fly in daylight, so land before three in the afternoon if you can. Sit on the left.</p></li><li><b>9 steps</b><h3>Walk to your villa</h3><p>From the float to the jetty. Shoes go in a basket and come back on your last day.</p></li></ol>
+    <div class="fly"><h3>Before you fly</h3><dl><div><dt>Visa</dt><dd>Free for 30 days and given to you on arrival. Bring a passport and your return ticket.</dd></div><div><dt>Declaration</dt><dd>Everyone fills in the free IMUGA traveller form online in the 96 hours before the flight.</dd></div><div><dt>Bags</dt><dd>The seaplane takes 20 kg in the hold and 5 kg by hand for each person. Soft bags travel best.</dd></div><div><dt>Landing late</dt><dd>No seaplanes after dark. We’ll book you a room near the airport and fly you out at first light.</dd></div><div><dt>Going home</dt><dd>The last plane leaves us at about four in the afternoon. For a midnight flight, we’ll find you a shower and a sofa in Malé.</dd></div><div><dt>Clocks</dt><dd>Five hours ahead of London in winter, four in summer. The sun rises and sets at around six all year.</dd></div></dl></div>
+  </section>
+</div>
+<svg class="dip" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#064049" d="M0-10H1440V50C1200 120 960 130 700 80S220 20 0 96Z"/></svg>
+
+<section class="stop r" id="book" data-k="6"><div>
+  <h2>Choose your nights</h2>
+  <p id="hint">The blue light is plankton. Move your hand through the water.</p>
+  <form class="f" id="form" novalidate>
+    <label class="w" for="room">Villa<select id="room"></select></label>
+    <label for="date">Arrive<input type="date" id="date" required></label>
+    <label for="nights">Nights<span class="step"><button type="button" data-d="-1" aria-label="One night fewer">−</button><input type="number" id="nights" min="3" max="21" value="5" inputmode="numeric"><button type="button" data-d="1" aria-label="One night more">+</button></span></label>
+    <label for="who">Your name<input id="who" autocomplete="name" required></label>
+    <label for="mail">Email<input type="email" id="mail" autocomplete="email" required></label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <div class="sum"><output id="total" for="room nights"></output><button class="btn">Hold these nights</button></div>
+    <p class="small w">This is a concept site. Nothing is booked, charged or sent.</p>
+  </form>
+  <div id="done" tabindex="-1" hidden><h3 id="dh"></h3><p id="dt"></p><button class="btn dark" id="again" type="button">Change the dates</button></div>
+</div></section>
+</main>
+
+<footer id="end">
+  <div class="big" aria-hidden="true">Iruvai</div>
+  <div class="foot"><p>Iruvai is a made-up island. This concept site was designed and built by <a href="https://portfolio1-hazel-seven.vercel.app">Muhammad Aawaiz Ijaz</a>, web designer and frontend developer.</p>
+  <nav aria-label="Footer"><div><h3>The island</h3><ul><li><a href="#island">From above</a></li><li><a href="#story">Why so small</a></li><li><a href="#day">One ordinary day</a></li><li><a href="#care">Reef care</a></li></ul></div><div><h3>Staying</h3><ul><li><a href="#villas">Rooms and prices</a></li><li><a href="#price">What’s included</a></li><li><a href="#table">Food</a></li><li><a href="#do">Things to do</a></li></ul></div><div><h3>Planning</h3><ul><li><a href="#year">Seasons</a></li><li><a href="#here">Getting here</a></li><li><a href="#ask">Questions</a></li><li><a href="#book">Plan a stay</a></li></ul></div></nav></div>
+</footer>
+
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+<script src="scene.js" defer></script>
+</body>
+</html>
